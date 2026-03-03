@@ -20,6 +20,7 @@ condition = (df_t['신고수'] == 0) & (df_t['신축수'] == 0)
 
 # 2. 물결표(~)를 붙여서 '조건에 해당하지 않는' 행들만 골라 새로운 변수에 저장
 df_filtered = df_t[~condition].copy()
+# %%
 
 # 1. 필터링된 결과가 딱 1개인지 확인
 if len(df_filtered) == 1:
@@ -34,13 +35,13 @@ if len(df_filtered) == 1:
     # 최종적으로 5개(혹은 그 근처)의 행을 가진 데이터프레임 생성
     df_context = df_t.iloc[start:end]
     
-    print(f"타겟 행 위치: {target_idx}, 추출된 범위: {start} ~ {end-1}")
+    print(f"타겟 행 위치: {target_idx}, \n 추출된 범위: {start} ~ {end-1}")
 else:
     # 0개이거나 2개 이상일 때는 다른 처리를 함
     df_context = df_filtered
 
 print(df_context, len(df_context))
-# %%
+# %%  폰트는 필요시 복사떠서 사용하자
 import matplotlib.pyplot as plt
 import numpy as np
 import platform
@@ -67,14 +68,14 @@ if len(df_filtered) == 1:
 else:
     df_context = df_filtered.copy()
 
-# 3. 시각화 시작
+# 3. 시각화 시작 ---칼라 숫자를 변경해 보자
 # '신고수'와 '신축수' 두 컬럼을 나란히 그립니다.
 ax = df_context[['신고수', '신축수']].plot(kind='bar', 
                                          figsize=(10, 6), 
                                          width=0.8,
                                          color=['#3498db', '#e67e22']) # 신고수: 파랑, 신축수: 주황
 
-# 4. y축 설정 (0~5까지 1단계씩)
+# 4. y축 설정 (0~5까지 1단계씩) --그래프의 전체 사이즈 설정
 plt.ylim(0, 5)
 plt.yticks(np.arange(0, 6, 1))
 
